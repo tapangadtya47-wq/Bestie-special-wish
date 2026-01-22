@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 💜</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+html,body{
+  margin:0; padding:0;
+  width:100%; height:100%;
+  font-family:Segoe UI, sans-serif;
+  background:#12001f;
+  overflow:hidden;
+  color:white;
+}
+
+/* ========== OPENING SCREEN ========== */
+#opening{
+  position:fixed; inset:0;
+  background:linear-gradient(135deg,#0b0014,#1e0033);
+  display:flex; justify-content:center; align-items:center;
+  z-index:100;
+}
+.notification{
+  background:#111; width:280px; padding:18px;
+  border-radius:18px;
+  box-shadow:0 0 30px rgba(255,0,255,0.25);
+  animation:pulse 1.3s infinite alternate;
+}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.05)}}
+.notification .tap{color:#ff69b4;margin-top:10px;font-size:13px}
+
+/* ========== COUNTDOWN ========== */
+#countScreen{
+  position:fixed; inset:0; display:none;
+  justify-content:center; align-items:center;
+  font-size:5rem; color:#ff69ff;
+  text-shadow:0 0 30px magenta;
+  z-index:20;
+}
+
+/* ========== BIRTHDAY TEXT ========== */
+#birthday{
+  position:fixed; top:40%; left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  display:none;
+  z-index:5;
+}
+#birthday h1{ font-size:3rem; margin:0; text-shadow:0 0 20px #ff69b4; }
+#birthday h2{ margin-top:10px; color:#e0b3ff; }
+
+/* ========== PASSWORD LAYER ========== */
+#passwordLayer{
+  position:fixed; top:65%; left:50%;
+  transform:translateX(-50%);
+  display:none; z-index:6; text-align:center;
+}
+#passwordLayer input{ padding:8px; border-radius:6px; border:none; }
+#passwordLayer button{
+  padding:8px 12px; border:none; border-radius:6px;
+  background:#ff69b4; color:#12001f; cursor:pointer;
+}
+
+/* ========== MAIL BOX ========== */
+#mailLayer{
+  display:none;
+  position:fixed; inset:0;
+  background:linear-gradient(135deg,#12001f,#1e0033);
+  z-index:30;
+  overflow-y:auto; padding:20px;
+}
+.mail-box{
+  max-width:650px;
+  margin:30px auto;
+  background:#1b002e;
+  border-radius:20px;
+  box-shadow:0 0 40px rgba(255,105,180,0.25);
+  position:relative; overflow:hidden;
+  min-height:450px;
+}
+.mail-header{
+  padding:15px;
+  background:#ff69b4;
+  color:#12001f;
+  text-align:center;
+  font-size:1.4rem;
+  border-radius:20px 20px 0 0;
+}
+.mail-content{
+  padding:20px; line-height:1.6;
+  font-size:0.95rem; min-height:200px;
+  position:relative; z-index:1;
+  overflow-y:auto;
+  max-height:300px;
+}
+
+/* ========== BALLOONS ========== */
+.balloon{
+  position:absolute;
+  width:35px; height:50px;
+  border-radius:50%;
+  cursor:pointer;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{ transform:translateY(0px); }
+  100%{ transform:translateY(-600px); }
+}
+.explodeText{
+  position:absolute;
+  color:#ff69b4;
+  font-weight:bold;
+  font-size:14px;
+  pointer-events:none;
+  opacity:1;
+  transition: all 0.8s ease-out;
+}
+</style>
+</head>
+<body>
+
+<!-- OPENING -->
+<div id="opening" onclick="start()">
+  <div class="notification">
+    <div>From: Someone who never leaves you 💜</div>
+    <div class="tap">Tap to unlock</div>
+  </div>
+</div>
+
+<!-- COUNTDOWN -->
+<div id="countScreen"><span id="count">5</span></div>
+
+<!-- BIRTHDAY TEXT -->
+<div id="birthday">
+  <h1>HAPPY BIRTHDAY</h1>
+  <h2>MY BESTIE JAN 💜</h2>
+</div>
+
+<!-- PASSWORD -->
+<div id="passwordLayer">
+  <p>Enter Password 🎁</p>
+  <input id="passInput" placeholder="Password">
+  <button onclick="checkPass()">Unlock</button>
+</div>
+
+<!-- MAIL -->
+<div id="mailLayer">
+  <div class="mail-box" id="mailBox">
+    <div class="mail-header">💌 My Bestie</div>
+    <div class="mail-content" id="mailMessage">
+      <!-- typing animation text will appear here -->
+    </div>
+  </div>
+</div>
+
+<script>
+const messageText = `
+Happy birthday bestie 😘🥳
+Finally Mor chue k19 Sal Ki ho gayi 🫂💜
+Today is my Fav Girl Birthday
+(Tu hi hai bey kutti kya soch raha hai) 😁
+Yar Isliye main na bahot khus ho yaarr 🙈
+Ajj ki is din Tumhare liye jitna khas hai itna mere liye bhi hai
+Kyu ki tum mere So special Dost hai💞
+Iss jhuti bhari duniya main
+Tu hi ek aisi insan hai mere liye Jisko main bahot believe karta hun
+Sayari,
+Tu sirf dost nahi, meri hoo chiz hai jisko main kisi se compare kar nahi sekta,
+Meri life ka ek bahot achha hissa ban chuka hai
+(Isliye madam ji thanks)💕
+Birthday par nahi, har din tera dil ko happy mode mein lane ki khosis karna chahata hun 💙
+Hnaa baton baton ladhae ho jati hai 😕😁,
+Par pyr bhi to kar lete hain na,
+Mujhe itna sara payr, care, samjhta hai, ladhta hai, sulata hai,
+yar kya hi bolun itna khas hai bolne ko bht man karta bht sare baten,
+lagta hai abhi ja kar hug karlu,
+Bahot miss lagti hai yar,
+Or hna thoda khud ko dhayan dena yar choti choti gali ko delete karne ki khosis karna,
+log to bolenge hi hese bhi tujhe pata hai kita pyr se manata hun bas is ek chiz ke liye,
+Mummy, papa or bhai ka bhi khayl rakhna or specially khud jayda,
+Or Mujhe dua hai ki Maa saraswati ham dono ko ase hi ek sath rakhenge or hamesa sath dene ko bolenge,
+hese bhi 😁 Tu to meri Saraswati debi hi hai 🙈🫂
+Eyhi bolna chahunga tujhe ki
+Pehele to miss you 🥺
+Lifetime sath dena yar kisi or jese matlbi mat ban na hese believe to bht karta hun fir bhi bol deta hai kyu ki mujhe nahi khoni hai tujhe ok,
+Or ek bar chod mar chali gayi to age bolna sahi nahi hai 😁
+Or jayda payr main dube mat jana(hese bhi jayda pyr kar leti hun isliye kyu ki ek hi lota hai yar mujhe karna padti hai)
+Thank you 💜 Thank you 💕
+Baby banne ke liye thanks 🙈😘
+Iss jhuti bhari duniya main tu mujh par trust karti hai isliye bhi thanks 🤗
+Bestie banne ke liye bhi thanks 💜
+Bas kabhi chhod kar mat jana 😝
+Promise karna.
+`;
+
+/* OPENING SCREEN */
+function start(){
+  opening.style.display="none";
+  startCountdown();
+}
+
+/* COUNTDOWN */
+function startCountdown(){
+  let n=5;
+  countScreen.style.display="flex";
+  const t=setInterval(()=>{
+    n--; count.textContent=n;
+    if(n===0){
+      clearInterval(t);
+      countScreen.style.display="none";
+      birthday.style.display="block";
+      passwordLayer.style.display="block";
+    }
+  },1000);
+}
+
+/* PASSWORD */
+function checkPass(){
+  if(passInput.value.trim().toUpperCase()==="MISS YOU"){
+    passwordLayer.style.display="none";
+    mailLayer.style.display="block";
+    typeMessage();
+    createBalloons();
+  }
+}
+
+/* TYPING ANIMATION */
+function typeMessage(){
+  const container = document.getElementById("mailMessage");
+  container.innerHTML="";
+  let i=0;
+  function type(){
+    if(i<messageText.length){
+      const char = messageText[i];
+      container.innerHTML += (char==='\\n')?'<br>':char;
+      container.scrollTop = container.scrollHeight; // auto scroll
+      i++;
+      setTimeout(type,15);
+    }
+  }
+  type();
+}
+
+/* BALLOONS */
+function createBalloons(){
+  const box = document.getElementById("mailBox");
+  for(let i=0;i<10;i++){
+    const b=document.createElement("div");
+    b.className="balloon";
+    b.style.left=Math.random()*(box.clientWidth-40)+"px";
+    b.style.bottom="-60px";
+    b.style.background=`radial-gradient(circle at 30% 30%,hsl(${Math.random()*360},70%,60%),hsl(${Math.random()*360},60%,40%))`;
+    b.style.animationDuration=3+Math.random()*3+"s";
+    box.appendChild(b);
+
+    b.addEventListener("click",()=>explodeBalloon(b, box));
+  }
+}
+
+function explodeBalloon(balloon, box){
+  const text = document.createElement("div");
+  text.className="explodeText";
+  text.textContent = Math.random()>0.5 ? "Love You 💜" : "Miss You 🥺";
+  text.style.left = (balloon.offsetLeft + 5) + "px";
+  text.style.top = balloon.offsetTop + "px";
+  box.appendChild(text);
+
+  setTimeout(()=>{ text.style.top = (balloon.offsetTop-40)+"px"; text.style.opacity=0; },50);
+  setTimeout(()=>{ box.removeChild(text); },900);
+
+  balloon.remove();
+}
+</script>
+</body>
+</html>
